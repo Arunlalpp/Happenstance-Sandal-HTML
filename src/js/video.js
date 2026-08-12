@@ -82,8 +82,19 @@ export function createScrollScrub({ trigger, video, ease = 0.12, enabled = true,
         current = 0;
         seeking = false;
         try {
-            video.pause();
-            video.currentTime = 0;
+            // iOS Safari won't reliably decode/paint frames from currentTime
+            // seeks on a video that has never played — prime the decoder with
+            // a real (muted, so gesture-free) play, then pause immediately.
+            const playPromise = video.play();
+            const settle = () => {
+                video.pause();
+                video.currentTime = 0;
+            };
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(settle).catch(settle);
+            } else {
+                settle();
+            }
         } catch {
             /* noop */
         }
