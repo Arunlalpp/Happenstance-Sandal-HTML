@@ -1,0 +1,48 @@
+// ==========================================================================
+// Design tokens — mirrors tailwind.config.ts exactly
+// ==========================================================================
+
+// Color — cool graphite-and-platinum system
+$ink: #0a0c10; // base — cool near-black graphite
+$umber: #14171d; // raised surfaces / cards
+$cocoa: #1d2128; // hover surfaces
+$sand: #edeff3; // primary text — soft platinum white
+$dune: #8890a0; // muted secondary / captions — cool slate
+$bronze: #aec2d6; // primary accent — brushed steel / platinum
+$ember: #c96b57; // rare warm accent
+
+// Type
+$font-display: 'Space Grotesk', serif;
+$font-body: 'Inter', system-ui, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+$ls-tightest: -0.05em;
+$ls-label: 0.28em;
+
+// Fluid display scale
+$fs-fluid-sm: clamp(1.75rem, 4vw, 3rem);
+$fs-fluid-md: clamp(2.5rem, 7vw, 5.5rem);
+$fs-fluid-lg: clamp(3rem, 11vw, 10rem);
+$fs-fluid-xl: clamp(4rem, 16vw, 16rem);
+
+// Motion
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+// Shadows
+$shadow-glass: 0 8px 40px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(237, 239, 243, 0.06);
+$shadow-glow-bronze: 0 0 60px -10px rgba(174, 194, 214, 0.5);
+
+// Layers
+$z-cursor: 90;
+$z-preloader: 100;
+$z-nav: 50;
+$z-mobile-menu: 60;
+
+// Breakpoints (Tailwind defaults used across these components)
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+
+// Container
+$container-max: 1600px;

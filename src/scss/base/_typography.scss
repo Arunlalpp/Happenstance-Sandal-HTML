@@ -1,0 +1,24 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.eyebrow {
+  @include eyebrow;
+  color: $bronze;
+}
+
+// AnimatedText: split-text reveal wrapper. Each `.at-word` clips a single
+// `.at-inner` span that GSAP raises from yPercent(120) -> 0.
+.at {
+  display: block;
+}
+
+.at-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.at-inner {
+  display: inline-block;
+  will-change: transform;
+}

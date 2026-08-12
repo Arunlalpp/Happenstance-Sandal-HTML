@@ -1,0 +1,70 @@
+@use 'variables' as *;
+
+@mixin bp-up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin bp-down($bp) {
+  @media (max-width: ($bp - 1px)) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+}
+
+@mixin section-px {
+  padding-inline: 1.5rem; // px-6
+
+  @include bp-up($bp-md) {
+    padding-inline: 2.5rem; // md:px-10
+  }
+}
+
+@mixin eyebrow {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: $ls-label;
+}
+
+@mixin glass {
+  border: 1px solid rgba(237, 239, 243, 0.1);
+  background: rgba(20, 23, 29, 0.7);
+  box-shadow: $shadow-glass;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@mixin fine-pointer {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin coarse-pointer {
+  @media (hover: none), (pointer: coarse) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid $bronze;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@mixin btn-reset {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}

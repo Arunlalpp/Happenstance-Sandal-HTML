@@ -1,0 +1,42 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+// Generic reusable video block (mirrors components/ui/VideoSection.tsx),
+// used by Packaging, FinalCTA and the Loved disc.
+.video-block {
+  position: relative;
+  overflow: hidden;
+  background: $umber;
+}
+
+.video-block-video {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.video-block-poster {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 1;
+  transition: opacity 0.7s;
+
+  .video-block.is-ready & {
+    opacity: 0;
+  }
+}
+
+.video-block-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 12, 16, 0.7) 0%,
+    transparent 55%,
+    rgba(10, 12, 16, 0.2) 100%
+  );
+}

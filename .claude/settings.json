@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --version)",
+      "Bash(mkdir -p /tmp/claude-1000/-home-pcp-Documents-Happenstance-Sandal/0889a91f-1929-4706-86c1-c81577612fca/scratchpad)",
+      "Bash(python3 /tmp/claude-1000/-home-pcp-Documents-Happenstance-Sandal/0889a91f-1929-4706-86c1-c81577612fca/scratchpad/rename.py)"
+    ]
+  }
+}

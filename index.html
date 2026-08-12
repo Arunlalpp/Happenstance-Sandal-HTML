@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Happenstance Sandal — Made for the walk you did not plan.</title>
+    <meta name="description"
+        content="A resolable, single-hide leather sandal built to be repaired, not replaced. Made for the walk you did not plan." />
+    <meta name="theme-color" content="#0A0C10" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Happenstance Sandal" />
+    <meta property="og:description" content="Made for the walk you did not plan." />
+
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0C10'/%3E%3Cpath d='M20 16v32M44 16v32M20 32h24' stroke='%23EDEFF3' stroke-width='4'/%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+    <link rel="stylesheet" href="/css/main.css" />
+</head>
+
+<body class="grain">
+    <!-- Icon sprite sheet (feather / font-awesome equivalents, inlined) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <defs>
+            <symbol id="icon-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+            </symbol>
+            <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="15" y2="18"></line>
+            </symbol>
+            <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </symbol>
+            <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </symbol>
+            <symbol id="icon-twitter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                </path>
+            </symbol>
+            <symbol id="icon-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+            </symbol>
+            <symbol id="icon-star-full" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.771l-7.416 3.642 1.48-8.279-6.064-5.828 8.332-1.151z">
+                </path>
+            </symbol>
+            <symbol id="icon-star-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                <path
+                    d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.771l-7.416 3.642 1.48-8.279-6.064-5.828 8.332-1.151z">
+                </path>
+            </symbol>
+            <linearGradient id="star-half-fill">
+                <stop offset="50%" stop-color="currentColor"></stop>
+                <stop offset="50%" stop-color="transparent"></stop>
+            </linearGradient>
+            <symbol id="icon-star-half" viewBox="0 0 24 24" fill="url(#star-half-fill)" stroke="currentColor"
+                stroke-width="1">
+                <path
+                    d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.771l-7.416 3.642 1.48-8.279-6.064-5.828 8.332-1.151z">
+                </path>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ============ PRELOADER ============ -->
+    <div class="preloader" role="status" aria-hidden="true">
+        <div class="preloader-word-wrap">
+            <div class="preloader-word">Happenstance</div>
+        </div>
+        <div class="preloader-count">
+            <span class="preloader-count-value">0</span><span class="preloader-count-total"> / 100</span>
+        </div>
+    </div>
+
+    <!-- ============ CUSTOM CURSOR ============ -->
+    <div class="cursor" aria-hidden="true">
+        <div class="cursor-ring"></div>
+        <div class="cursor-dot"></div>
+    </div>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="navbar">
+        <nav class="navbar-inner">
+            <a href="#top" class="navbar-logo">Happenstance</a>
+
+            <ul class="navbar-links">
+                <li><a href="#story" class="navbar-link">The Sandal</a></li>
+                <li><a href="#showcase" class="navbar-link">Craft</a></li>
+                <li><a href="#scene" class="navbar-link">In Motion</a></li>
+                <li><a href="#features" class="navbar-link">Details</a></li>
+                <li><a href="#gallery" class="navbar-link">Gallery</a></li>
+                <li><a href="#loved" class="navbar-link">Reviews</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <a href="#cta" class="navbar-cta">Reserve</a>
+                <button class="navbar-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="icon">
+                        <use href="#icon-menu"></use>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============ MOBILE MENU ============ -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-head">
+            <span class="mobile-menu-logo">Happenstance</span>
+            <button class="mobile-menu-close" aria-label="Close menu">
+                <svg class="icon">
+                    <use href="#icon-x"></use>
+                </svg>
+            </button>
+        </div>
+        <ul class="mobile-menu-list">
+            <li><a href="#story" class="mobile-menu-link">The Sandal</a></li>
+            <li><a href="#showcase" class="mobile-menu-link">Craft</a></li>
+            <li><a href="#scene" class="mobile-menu-link">In Motion</a></li>
+            <li><a href="#features" class="mobile-menu-link">Details</a></li>
+            <li><a href="#gallery" class="mobile-menu-link">Gallery</a></li>
+            <li><a href="#loved" class="mobile-menu-link">Reviews</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <!-- ============ HERO ============ -->
+        <section id="top" class="hero" aria-label="Watch the Happenstance Sandal come together">
+            <div class="hero-pin">
+                <video class="hero-video" src="/assets/videos/hero.mp4" poster="/assets/images/hero-poster.jpg" muted
+                    playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+                <div class="hero-gradient" aria-hidden="true"></div>
+
+                <div class="hero-particles" aria-hidden="true"></div>
+
+                <div class="hero-content">
+                    <p class="hero-meta eyebrow">Happenstance — Vol. 01</p>
+
+                    <h1 class="hero-heading">
+                        <span class="hero-line"><span class="hero-inner">Made for the walk</span></span>
+                        <span class="hero-line"><span class="hero-inner">you did not plan.</span></span>
+                    </h1>
+
+                    <div class="hero-actions hero-meta">
+                        <a href="#cta" class="btn btn-solid" data-cursor="hover"><span class="btn-label">Reserve a
+                                pair</span></a>
+                        <a href="#story" class="btn btn-ghost" data-cursor="hover"><span class="btn-label">See the
+                                craft</span></a>
+                    </div>
+                </div>
+
+                <div class="hero-hud hero-meta" aria-hidden="true">
+                    <span class="hero-hud-time">0.0s</span>
+                    <span class="hero-hud-track"><span class="hero-hud-fill"></span></span>
+                    <span>Scroll to reveal</span>
+                </div>
+
+                <div class="hero-arrow" aria-hidden="true">
+                    <svg class="icon icon-lg">
+                        <use href="#icon-arrow-down"></use>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ STORY (the philosophy) ============ -->
+        <section id="story" class="story">
+            <div class="story-grid">
+                <div class="story-intro">
+                    <p class="eyebrow">The philosophy</p>
+                    <h2 class="story-heading" data-at>A sandal you keep, not consume.</h2>
+                    <p class="story-lede">
+                        Three ideas hold the Happenstance together. None of them are new — they are just
+                        rarely all in the same pair.
+                    </p>
+                </div>
+
+                <div class="story-beats-col">
+                    <div class="story-rail">
+                        <div class="story-rail-fill"></div>
+                    </div>
+
+                    <div class="story-beats">
+                        <div class="story-beat">
+                            <span class="story-beat-index">01</span>
+                            <h3 class="story-beat-title">A sole with memory</h3>
+                            <p class="story-beat-body">
+                                Cork and natural latex that take the shape of your foot in a week, then keep it
+                                for a decade.
+                            </p>
+                        </div>
+                        <div class="story-beat">
+                            <span class="story-beat-index">02</span>
+                            <h3 class="story-beat-title">One piece of leather</h3>
+                            <p class="story-beat-body">
+                                Each strap is cut from a single hide, vegetable-tanned, and burnished by hand
+                                until it glows.
+                            </p>
+                        </div>
+                        <div class="story-beat">
+                            <span class="story-beat-index">03</span>
+                            <h3 class="story-beat-title">Nothing you throw away</h3>
+                            <p class="story-beat-body">
+                                Resole it, restrap it, re-oil it. The Happenstance is built to be repaired, not
+                                replaced.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SCROLL STORY (in motion / packaging) ============ -->
+        <section id="scene" class="scene">
+            <div class="scene-pin">
+                <video class="scene-video" data-src="/assets/videos/scene3.mp4"
+                    data-src-mobile="/assets/videos/scene3-mobile.mp4" data-poster="/assets/images/scene-poster.jpg"
+                    data-poster-mobile="/assets/images/scene-poster-mobile.jpg" poster="/assets/images/scene-poster.jpg"
+                    muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+                <div class="scene-gradient" aria-hidden="true"></div>
+
+                <div class="scene-beat">
+                    <p class="eyebrow">In motion</p>
+                    <h2 class="scene-beat-title">Every angle, considered.</h2>
+                    <p class="scene-beat-body">
+                        Turn it over. Every curve was made to be looked at from more than one side.
+                    </p>
+                </div>
+                <div class="scene-beat">
+                    <p class="eyebrow">In motion</p>
+                    <h2 class="scene-beat-title">Turning, in the light.</h2>
+                    <p class="scene-beat-body">A single hide, a single pour of cork — caught mid-rotation.</p>
+                </div>
+                <div class="scene-beat">
+                    <p class="eyebrow">Packaging</p>
+                    <h2 class="scene-beat-title">Ready for the box.</h2>
+                    <p class="scene-beat-body">
+                        The same care that shapes the sandal shapes what it travels in.
+                    </p>
+                </div>
+                <div class="scene-beat">
+                    <p class="eyebrow">Packaging</p>
+                    <h2 class="scene-beat-title">Boxed by hand.</h2>
+                    <p class="scene-beat-body">Foil-stamped, hand-folded, closed with a soft click.</p>
+                </div>
+                <div class="scene-beat">
+                    <p class="eyebrow">Yours</p>
+                    <h2 class="scene-beat-title">Packaged. Ready.</h2>
+                    <p class="scene-beat-body">
+                        Everything you just watched happens to every pair, every time.
+                    </p>
+                    <div class="scene-beat-cta">
+                        <a href="#cta" class="btn btn-solid" data-cursor="hover"><span class="btn-label">Shop now —
+                                $240</span></a>
+                    </div>
+                </div>
+
+                <div class="scene-hud" aria-hidden="true">
+                    <span class="scene-hud-time">0.0s</span>
+                    <span class="scene-hud-track"><span class="scene-hud-fill"></span></span>
+                    <span>Scroll to unfold</span>
+                </div>
+            </div>
+
+            <!-- reduced-motion fallback: separate, simpler static section -->
+            <div class="scene-static">
+                <video class="scene-video" data-src="/assets/videos/scene3.mp4"
+                    data-src-mobile="/assets/videos/scene3-mobile.mp4" poster="/assets/images/scene-poster.jpg" muted
+                    playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+                <div class="scene-gradient" aria-hidden="true"></div>
+                <div class="scene-static-content">
+                    <p class="eyebrow">In motion</p>
+                    <h2 class="scene-static-title" data-at>Packaged, ready.</h2>
+                    <p class="scene-static-body">Every pair is boxed by hand before it reaches you.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FEATURES ============ -->
+        <section id="features" class="features">
+            <div class="features-container">
+                <div class="features-head">
+                    <h2 class="features-heading" data-at>The details you feel.</h2>
+                    <p class="features-lede">
+                        Nothing here is decorative. Every choice earns its place on your foot.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-card-spotlight" aria-hidden="true"></div>
+                        <span class="feature-card-tag">Comfort</span>
+                        <h3 class="feature-card-title">Contour cork</h3>
+                        <p class="feature-card-body">A footbed that remembers where you have been.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card-spotlight" aria-hidden="true"></div>
+                        <span class="feature-card-tag">Material</span>
+                        <h3 class="feature-card-title">Vegetable tan</h3>
+                        <p class="feature-card-body">
+                            Leather cured with bark, not chemicals. It ages, it does not wear out.
+                        </p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card-spotlight" aria-hidden="true"></div>
+                        <span class="feature-card-tag">Build</span>
+                        <h3 class="feature-card-title">Blake stitch</h3>
+                        <p class="feature-card-body">
+                            A resolable construction borrowed from heritage shoemaking.
+                        </p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card-spotlight" aria-hidden="true"></div>
+                        <span class="feature-card-tag">Traction</span>
+                        <h3 class="feature-card-title">Grip lug outsole</h3>
+                        <p class="feature-card-body">
+                            Natural rubber that holds wet stone and warm sand alike.
+                        </p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card-spotlight" aria-hidden="true"></div>
+                        <span class="feature-card-tag">Fit</span>
+                        <h3 class="feature-card-title">Adjustable throat</h3>
+                        <p class="feature-card-body">A single brass buckle dials the fit from loose to locked.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card-spotlight" aria-hidden="true"></div>
+                        <span class="feature-card-tag">Planet</span>
+                        <h3 class="feature-card-title">Carbon neutral</h3>
+                        <p class="feature-card-body">Every pair offsets its own footprint, twice over.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ STATS ============ -->
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-value"><span class="stat-num" data-value="40">0</span><span
+                            class="stat-suffix">hrs</span></div>
+                    <p class="stat-label">Hand-work per pair</p>
+                </div>
+                <div class="stat">
+                    <div class="stat-value"><span class="stat-num" data-value="10">0</span><span
+                            class="stat-suffix">yr</span></div>
+                    <p class="stat-label">Designed lifespan</p>
+                </div>
+                <div class="stat">
+                    <div class="stat-value"><span class="stat-num" data-value="1">0</span><span
+                            class="stat-suffix"></span></div>
+                    <p class="stat-label">Hide per sandal</p>
+                </div>
+                <div class="stat">
+                    <div class="stat-value"><span class="stat-num" data-value="92">0</span><span
+                            class="stat-suffix">%</span></div>
+                    <p class="stat-label">Biodegradable by mass</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ GALLERY ============ -->
+        <section id="gallery" class="gallery">
+            <div class="gallery-container">
+                <div class="gallery-head">
+                    <h2 class="gallery-heading" data-at>Worn in.</h2>
+                    <span class="gallery-label">Field archive</span>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item gallery-item-wide">
+                        <img class="gallery-img" src="/assets/images/gallery-7.jpg"
+                            alt="Silhouette against the box, side profile" loading="lazy" decoding="async" />
+                        <div class="gallery-scrim" aria-hidden="true"></div>
+                        <span class="gallery-caption">Silhouette against the box, side profile</span>
+                    </div>
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="/assets/images/gallery-8.jpg"
+                            alt="Paired with packaging, full stance" loading="lazy" decoding="async" />
+                        <div class="gallery-scrim" aria-hidden="true"></div>
+                        <span class="gallery-caption">Paired with packaging, full stance</span>
+                    </div>
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="/assets/images/gallery-9.jpg"
+                            alt="Buckle slide propped against the box" loading="lazy" decoding="async" />
+                        <div class="gallery-scrim" aria-hidden="true"></div>
+                        <span class="gallery-caption">Buckle slide propped against the box</span>
+                    </div>
+                    <div class="gallery-item gallery-item-tall">
+                        <img class="gallery-img" src="/assets/images/gallery-10.jpg"
+                            alt="Premium slide, spec label detail" loading="lazy" decoding="async" />
+                        <div class="gallery-scrim" aria-hidden="true"></div>
+                        <span class="gallery-caption">Premium slide, spec label detail</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ LOVED (reviews) ============ -->
+        <section id="loved" class="loved">
+            <div class="loved-container">
+                <div class="loved-head">
+                    <h2 class="loved-heading" data-at>People all around the world love the Happenstance.</h2>
+                    <p class="loved-lede">
+                        Do not take our word for it — see what people say after living in theirs.
+                    </p>
+                </div>
+
+                <div class="loved-band">
+                    <div class="loved-disc-row">
+                        <div class="loved-disc">
+                            <div class="loved-disc-pop">
+                                <div class="loved-disc-media">
+                                    <div class="video-block" data-video-mode="inview">
+                                        <video class="video-block-video" data-src="/assets/videos/loved.mp4"
+                                            data-poster="/assets/images/loved-poster.jpg" muted loop playsinline
+                                            preload="metadata"></video>
+                                        <div class="video-block-poster" aria-hidden="true"></div>
+                                        <div class="video-block-vignette" aria-hidden="true"></div>
+                                    </div>
+                                </div>
+                                <img class="loved-disc-img" data-index="0" src="/assets/images/loved/loved-01.jpg"
+                                    alt="" />
+                                <img class="loved-disc-img" data-index="1" src="/assets/images/loved/loved-02.jpg"
+                                    alt="" />
+                                <img class="loved-disc-img" data-index="2" src="/assets/images/loved/loved-03.jpg"
+                                    alt="" />
+                                <img class="loved-disc-img" data-index="3" src="/assets/images/loved/loved-04.jpg"
+                                    alt="" />
+                                <img class="loved-disc-img" data-index="4" src="/assets/images/loved/loved-05.jpg"
+                                    alt="" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="loved-rating-row">
+                        <span class="loved-rating-label">Rating &amp; reviews</span>
+                        <span class="loved-rating-mid">
+                            Custom reviews [ 214 ]
+                            <span class="stars" aria-label="4.8 out of 5 stars">
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-half"></use>
+                                </svg>
+                            </span>
+                            [ 4.8/5 ]
+                        </span>
+                        <span class="loved-rating-active">Happenstance in the wild</span>
+                    </div>
+                </div>
+
+                <div class="loved-rows">
+                    <div class="review-row" data-name="Maren S.">
+                        <div class="review-row-text">
+                            <span class="stars" aria-label="5 out of 5 stars">
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                            </span>
+                            <p class="review-row-quote">
+                                “The cork bed <span class="review-row-highlight">molded to my foot</span> in about a
+                                week. I forgot I was breaking anything in.”
+                            </p>
+                            <p class="review-row-byline">Maren S. <span class="review-row-role">— Landscape
+                                    architect</span></p>
+                        </div>
+                        <div class="review-row-thumb">
+                            <img src="/assets/images/loved/loved-01.jpg" alt="" width="480" height="480" />
+                        </div>
+                    </div>
+
+                    <div class="review-row" data-name="Tobias H.">
+                        <div class="review-row-text">
+                            <span class="stars" aria-label="5 out of 5 stars">
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                            </span>
+                            <p class="review-row-quote">
+                                “<span class="review-row-highlight">Resoled mine</span> after two summers of daily
+                                wear. Same pair, new decade.”
+                            </p>
+                            <p class="review-row-byline">Tobias H. <span class="review-row-role">— Furniture
+                                    maker</span></p>
+                        </div>
+                        <div class="review-row-thumb">
+                            <img src="/assets/images/loved/loved-02.jpg" alt="" width="480" height="480" />
+                        </div>
+                    </div>
+
+                    <div class="review-row" data-name="Priya N.">
+                        <div class="review-row-text">
+                            <span class="stars" aria-label="4.5 out of 5 stars">
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-half"></use>
+                                </svg>
+                            </span>
+                            <p class="review-row-quote">
+                                “Heavier than I expected out of the box, then I understood why. It
+                                <span class="review-row-highlight">holds a wet trail</span> like nothing else I
+                                own.”
+                            </p>
+                            <p class="review-row-byline">Priya N. <span class="review-row-role">— Trail guide</span>
+                            </p>
+                        </div>
+                        <div class="review-row-thumb">
+                            <img src="/assets/images/loved/loved-03.jpg" alt="" width="480" height="480" />
+                        </div>
+                    </div>
+
+                    <div class="review-row" data-name="Callum D.">
+                        <div class="review-row-text">
+                            <span class="stars" aria-label="5 out of 5 stars">
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                            </span>
+                            <p class="review-row-quote">
+                                “One buckle, dialed in once, and it
+                                <span class="review-row-highlight">has not moved since</span>. Small detail, big
+                                difference.”
+                            </p>
+                            <p class="review-row-byline">Callum D. <span class="review-row-role">— Architect</span>
+                            </p>
+                        </div>
+                        <div class="review-row-thumb">
+                            <img src="/assets/images/loved/loved-04.jpg" alt="" width="480" height="480" />
+                        </div>
+                    </div>
+
+                    <div class="review-row" data-name="Elin R.">
+                        <div class="review-row-text">
+                            <span class="stars" aria-label="5 out of 5 stars">
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                                <svg>
+                                    <use href="#icon-star-full"></use>
+                                </svg>
+                            </span>
+                            <p class="review-row-quote">
+                                “I've bought <span class="review-row-highlight">three pairs</span> for people I
+                                love. That's the whole review.”
+                            </p>
+                            <p class="review-row-byline">Elin R. <span class="review-row-role">— Ceramicist</span></p>
+                        </div>
+                        <div class="review-row-thumb">
+                            <img src="/assets/images/loved/loved-05.jpg" alt="" width="480" height="480" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PACKAGING (the unboxing) ============ -->
+        <section id="packaging" class="packaging">
+            <div class="packaging-container">
+                <p class="eyebrow">The unboxing</p>
+                <h2 class="packaging-heading" data-at>Presented as carefully as it's made.</h2>
+
+                <div class="packaging-grid">
+                    <div class="packaging-media-col">
+                        <div class="packaging-media-frame">
+                            <div class="packaging-media-inner">
+                                <div class="video-block" data-video-mode="autoplay">
+                                    <video class="video-block-video" data-src="/assets/videos/packaging.mp4"
+                                        data-src-mobile="/assets/videos/packaging-mobile.mp4"
+                                        data-poster="/assets/images/packaging-poster.jpg"
+                                        data-poster-mobile="/assets/images/packaging-poster-mobile.jpg" muted loop
+                                        playsinline preload="metadata"></video>
+                                    <div class="video-block-poster" aria-hidden="true"></div>
+                                    <div class="video-block-vignette" aria-hidden="true"></div>
+                                </div>
+                                <div class="packaging-media-scrim" aria-hidden="true"></div>
+                                <span class="packaging-media-caption">Every pair, boxed by hand</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="packaging-beats-col">
+                        <div class="packaging-rail">
+                            <div class="packaging-rail-fill"></div>
+                        </div>
+
+                        <div class="packaging-beats">
+                            <div class="packaging-beat">
+                                <span class="packaging-beat-index">01</span>
+                                <h3 class="packaging-beat-title">Foil-stamped by hand</h3>
+                                <p class="packaging-beat-body">
+                                    Each box is press-stamped with the Happenstance mark before a single stitch is
+                                    sewn.
+                                </p>
+                            </div>
+                            <div class="packaging-beat">
+                                <span class="packaging-beat-index">02</span>
+                                <h3 class="packaging-beat-title">FSC-certified stock</h3>
+                                <p class="packaging-beat-body">
+                                    Every box comes from a responsibly managed forest, printed with soy-based ink.
+                                </p>
+                            </div>
+                            <div class="packaging-beat">
+                                <span class="packaging-beat-index">03</span>
+                                <h3 class="packaging-beat-title">A tray, not a bag</h3>
+                                <p class="packaging-beat-body">
+                                    Your pair sits in a fitted pulp tray — no tissue paper built to be thrown away.
+                                </p>
+                            </div>
+                            <div class="packaging-beat">
+                                <span class="packaging-beat-index">04</span>
+                                <h3 class="packaging-beat-title">Room to grow old</h3>
+                                <p class="packaging-beat-body">
+                                    A spare eyelet, a tin of wax, and a care card ride along in every box.
+                                </p>
+                            </div>
+                            <div class="packaging-beat">
+                                <span class="packaging-beat-index">05</span>
+                                <h3 class="packaging-beat-title">Zero single-use plastic</h3>
+                                <p class="packaging-beat-body">
+                                    Nothing inside is shrink-wrapped. What arrives is what you keep.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="packaging-reveal">
+                    <img class="packaging-reveal-img" src="/assets/images/packaging.jpg"
+                        alt="The Happenstance Sandal beside its box, branding foil-stamped on the lid" loading="lazy"
+                        decoding="async" />
+                    <div class="packaging-reveal-scrim" aria-hidden="true"></div>
+                    <p class="packaging-reveal-caption">Arrives ready. No unboxing manual required.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FINAL CTA ============ -->
+        <section id="cta" class="cta">
+            <div class="cta-media">
+                <div class="video-block" data-video-mode="autoplay">
+                    <video class="video-block-video" data-src="/assets/videos/story.mp4"
+                        data-src-mobile="/assets/videos/story-mobile.mp4" data-poster="/assets/images/story-poster.jpg"
+                        data-poster-mobile="/assets/images/story-poster-mobile.jpg" muted loop playsinline
+                        preload="metadata"></video>
+                    <div class="video-block-poster" aria-hidden="true"></div>
+                    <div class="video-block-vignette" aria-hidden="true"></div>
+                </div>
+            </div>
+            <div class="cta-scrim" aria-hidden="true"></div>
+
+            <div class="cta-content">
+                <p class="eyebrow">Limited first run</p>
+                <h2 class="cta-heading" data-at data-at-split="word">Experience premium comfort.</h2>
+                <p class="cta-lede">
+                    The first Happenstance run is 300 pairs, made to order. Reserve yours and we will fit
+                    you when the bench opens.
+                </p>
+                <div class="cta-actions">
+                    <a href="#" class="btn btn-solid" data-cursor="hover"><span class="btn-label">Shop now —
+                            $240</span></a>
+                    <a href="#story" class="btn btn-ghost" data-cursor="hover"><span class="btn-label">Read the
+                            story</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <h2 class="footer-heading" data-at>Walk into it.</h2>
+
+            <div class="footer-mid">
+                <div class="footer-club">
+                    <p class="footer-club-title">The Happenstance Club</p>
+                    <p class="footer-club-body">New colorways, restocks, and repair clinics. No noise.</p>
+                    <form class="footer-form">
+                        <input type="email" required placeholder="you@email.com" aria-label="Email address"
+                            class="footer-input" />
+                        <button type="submit" aria-label="Subscribe" class="footer-submit">
+                            <svg>
+                                <use href="#icon-arrow-up-right"></use>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <nav class="footer-nav">
+                    <ul class="footer-nav-list">
+                        <li><a href="#story" class="footer-nav-link">The Sandal</a></li>
+                        <li><a href="#showcase" class="footer-nav-link">Craft</a></li>
+                        <li><a href="#scene" class="footer-nav-link">In Motion</a></li>
+                        <li><a href="#features" class="footer-nav-link">Details</a></li>
+                        <li><a href="#gallery" class="footer-nav-link">Gallery</a></li>
+                        <li><a href="#loved" class="footer-nav-link">Reviews</a></li>
+                    </ul>
+                    <ul class="footer-nav-list">
+                        <li><a href="mailto:hello@happenstance.studio" class="footer-nav-link">Contact</a></li>
+                        <li><a href="#" class="footer-nav-link">Repairs</a></li>
+                        <li><a href="#" class="footer-nav-link">Sizing</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-bottom">
+                <span class="footer-copyright">© 2026 Happenstance Studio. Made for the walk you did not plan.</span>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram" class="footer-social-link"><svg>
+                            <use href="#icon-instagram"></use>
+                        </svg></a>
+                    <a href="#" aria-label="Twitter" class="footer-social-link"><svg>
+                            <use href="#icon-twitter"></use>
+                        </svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+</body>
+
+</html>

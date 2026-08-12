@@ -1,0 +1,53 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.cta {
+  position: relative;
+  display: flex;
+  min-height: 90svh;
+  align-items: center;
+  overflow: hidden;
+  background: $ink;
+  @include section-px;
+}
+
+.cta-media {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+}
+
+.cta-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.35);
+}
+
+.cta-content {
+  position: relative;
+  z-index: 10;
+  @include container;
+}
+
+.cta-heading {
+  margin-top: 1.5rem;
+  max-width: 56rem;
+  font-family: $font-display;
+  font-size: $fs-fluid-md;
+  line-height: 0.95;
+  color: $sand;
+}
+
+.cta-lede {
+  margin-top: 2rem;
+  max-width: 28rem;
+  font-size: 1.125rem;
+  color: $dune;
+}
+
+.cta-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}

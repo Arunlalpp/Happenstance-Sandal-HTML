@@ -1,0 +1,36 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: $z-cursor;
+  pointer-events: none;
+  display: none;
+
+  @include bp-up($bp-md) {
+    display: block;
+  }
+
+  &-ring {
+    position: absolute;
+    margin-left: -1rem;
+    margin-top: -1rem;
+    height: 2rem;
+    width: 2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(174, 194, 214, 0.6);
+    will-change: transform;
+  }
+
+  &-dot {
+    position: absolute;
+    margin-left: -0.25rem;
+    margin-top: -0.25rem;
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 999px;
+    background: $bronze;
+    will-change: transform;
+  }
+}

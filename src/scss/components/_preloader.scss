@@ -1,0 +1,44 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: $z-preloader;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: $ink;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &-word-wrap {
+    overflow: hidden;
+  }
+
+  &-word {
+    font-family: $font-display;
+    font-size: $fs-fluid-md;
+    color: $sand;
+    will-change: transform;
+  }
+
+  &-count {
+    margin-top: 1.5rem;
+    font-family: $font-mono;
+    font-size: 0.875rem;
+    letter-spacing: $ls-label;
+    color: $dune;
+  }
+
+  &-count-value {
+    color: $dune;
+  }
+
+  &-count-total {
+    color: $bronze;
+  }
+}

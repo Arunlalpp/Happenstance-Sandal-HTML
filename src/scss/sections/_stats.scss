@@ -1,0 +1,53 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.stats {
+  position: relative;
+  border-block: 1px solid rgba(237, 239, 243, 0.1);
+  background: rgba(20, 23, 29, 0.4);
+  padding-block: 6rem;
+  @include section-px;
+}
+
+.stats-grid {
+  @include container;
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: 1fr;
+
+  @include bp-up($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include bp-up($bp-lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat {
+  text-align: center;
+
+  @include bp-up($bp-md) {
+    text-align: left;
+  }
+}
+
+.stat-value {
+  font-family: $font-display;
+  font-size: 3.75rem;
+  color: $sand;
+
+  @include bp-up($bp-md) {
+    font-size: 4.5rem;
+  }
+}
+
+.stat-suffix {
+  color: $bronze;
+}
+
+.stat-label {
+  margin-top: 0.75rem;
+  @include eyebrow;
+  color: $dune;
+}

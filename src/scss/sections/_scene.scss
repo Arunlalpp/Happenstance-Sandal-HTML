@@ -1,0 +1,172 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.scene {
+  position: relative;
+  width: 100%;
+  background: $ink;
+  height: 400vh;
+
+  @media (prefers-reduced-motion: reduce) {
+    height: 100svh;
+    overflow: hidden;
+  }
+}
+
+// Full, pinned 5-beat scroll-scrubbed experience (default).
+.scene-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+// Simplified static fallback, shown only under reduced motion — mirrors
+// ScrollStory.tsx's separate early-return branch, not just a CSS toggle
+// of the same markup.
+.scene-static {
+  display: none;
+
+  @media (prefers-reduced-motion: reduce) {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+}
+
+.scene-video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.scene-gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(10, 12, 16, 0.7) 0%,
+    transparent 55%,
+    rgba(10, 12, 16, 0.2) 100%
+  );
+}
+
+.scene-static-content {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  margin-inline: auto;
+  max-width: $container-max;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: 1.5rem;
+
+  @include bp-up($bp-md) {
+    padding-inline: 2.5rem;
+  }
+}
+
+.scene-static-title {
+  margin-top: 1rem;
+  font-family: $font-display;
+  font-size: $fs-fluid-lg;
+  line-height: 0.9;
+  color: $sand;
+}
+
+.scene-static-body {
+  margin-top: 1.5rem;
+  max-width: 24rem;
+  color: $dune;
+}
+
+.scene-beat {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  margin-inline: auto;
+  max-width: $container-max;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: 1.5rem;
+  opacity: 0;
+  will-change: transform;
+
+  @include bp-up($bp-md) {
+    padding-inline: 2.5rem;
+  }
+}
+
+.scene-beat-title {
+  margin-top: 1rem;
+  max-width: 36rem;
+  font-family: $font-display;
+  font-size: $fs-fluid-lg;
+  line-height: 0.9;
+  color: $sand;
+}
+
+.scene-beat-body {
+  margin-top: 1.5rem;
+  max-width: 24rem;
+  color: $dune;
+}
+
+.scene-beat-cta {
+  pointer-events: auto;
+  margin-top: 2rem;
+}
+
+.scene-hud {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 1.5rem;
+  bottom: 2rem;
+  z-index: 10;
+  margin-inline: auto;
+  max-width: $container-max;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: $font-mono;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: $ls-label;
+  color: $dune;
+
+  @include bp-up($bp-md) {
+    inset-inline: 2.5rem;
+  }
+}
+
+.scene-hud-time {
+  color: $sand;
+}
+
+.scene-hud-track {
+  position: relative;
+  height: 1px;
+  flex: 1;
+  overflow: hidden;
+  background: rgba(237, 239, 243, 0.15);
+}
+
+.scene-hud-fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 0;
+  background: $bronze;
+}

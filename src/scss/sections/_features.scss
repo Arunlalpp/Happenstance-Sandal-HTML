@@ -1,0 +1,52 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.features {
+  position: relative;
+  background: $ink;
+  padding-block: 8rem;
+  @include section-px;
+}
+
+.features-container {
+  @include container;
+}
+
+.features-head {
+  margin-bottom: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  @include bp-up($bp-md) {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.features-heading {
+  font-family: $font-display;
+  font-size: $fs-fluid-md;
+  line-height: 0.95;
+  color: $sand;
+}
+
+.features-lede {
+  max-width: 24rem;
+  color: $dune;
+}
+
+.features-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+
+  @include bp-up($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include bp-up($bp-lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

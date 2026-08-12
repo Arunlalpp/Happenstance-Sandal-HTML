@@ -1,0 +1,63 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+// Glass tilt card shell (reused by the features grid) plus its
+// pointer-tracked spotlight and content typography.
+.feature-card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(237, 239, 243, 0.1);
+  background: rgba(20, 23, 29, 0.7);
+  padding: 2rem;
+  box-shadow: $shadow-glass;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.feature-card-spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+  background: radial-gradient(
+    400px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(201, 145, 94, 0.14),
+    transparent 60%
+  );
+}
+
+@include fine-pointer {
+  .feature-card:hover .feature-card-spotlight {
+    opacity: 1;
+  }
+}
+
+.feature-card-tag {
+  position: relative;
+  font-family: $font-mono;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: $ls-label;
+  color: $bronze;
+}
+
+.feature-card-title {
+  position: relative;
+  margin-top: 1.5rem;
+  font-family: $font-display;
+  font-size: 1.5rem;
+  color: $sand;
+}
+
+.feature-card-body {
+  position: relative;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: $dune;
+}

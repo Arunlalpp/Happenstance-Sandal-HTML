@@ -1,0 +1,176 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.packaging {
+  position: relative;
+  background: $ink;
+  padding-block: 8rem;
+  @include section-px;
+}
+
+.packaging-container {
+  @include container;
+}
+
+.packaging-heading {
+  margin-top: 1.5rem;
+  max-width: 42rem;
+  font-family: $font-display;
+  font-size: $fs-fluid-md;
+  line-height: 0.95;
+  color: $sand;
+}
+
+.packaging-grid {
+  margin-top: 5rem;
+  display: grid;
+  gap: 4rem;
+
+  @include bp-up($bp-md) {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+.packaging-media-col {
+  @include bp-up($bp-md) {
+    position: sticky;
+    top: 50%;
+    height: fit-content;
+    transform: translateY(-50%);
+  }
+}
+
+.packaging-media-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: $umber;
+  padding: 0.75rem;
+
+  @include bp-up($bp-md) {
+    aspect-ratio: 16 / 9;
+    padding: 0;
+  }
+}
+
+.packaging-media-inner {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+
+  @include bp-up($bp-md) {
+    border-radius: 0;
+  }
+}
+
+.packaging-media-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 12, 16, 0.7), transparent 60%);
+}
+
+.packaging-media-caption {
+  pointer-events: none;
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: $ls-label;
+  color: rgba(237, 239, 243, 0.8);
+}
+
+.packaging-beats-col {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.packaging-rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 1px;
+  background: rgba(237, 239, 243, 0.1);
+}
+
+.packaging-rail-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: top;
+  transform: scaleY(0);
+  background: $bronze;
+}
+
+.packaging-beats {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+}
+
+.packaging-beat-index {
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  color: $bronze;
+}
+
+.packaging-beat-title {
+  margin-top: 1rem;
+  font-family: $font-display;
+  font-size: 1.875rem;
+  color: $sand;
+
+  @include bp-up($bp-md) {
+    font-size: 2.25rem;
+  }
+}
+
+.packaging-beat-body {
+  margin-top: 1rem;
+  max-width: 28rem;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: $dune;
+}
+
+.packaging-reveal {
+  position: relative;
+  margin-top: 6rem;
+  aspect-ratio: 21 / 9;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: $umber;
+}
+
+.packaging-reveal-img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.packaging-reveal-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 12, 16, 0.7), transparent 60%);
+}
+
+.packaging-reveal-caption {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: $ls-label;
+  color: rgba(237, 239, 243, 0.8);
+}

@@ -1,0 +1,108 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.gallery {
+  position: relative;
+  background: $ink;
+  padding-block: 8rem;
+  @include section-px;
+}
+
+.gallery-container {
+  @include container;
+}
+
+.gallery-head {
+  margin-bottom: 3.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.gallery-heading {
+  font-family: $font-display;
+  font-size: $fs-fluid-md;
+  color: $sand;
+}
+
+.gallery-label {
+  @include eyebrow;
+  color: $dune;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-auto-rows: 220px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+
+  @include bp-up($bp-md) {
+    grid-auto-rows: 280px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: $umber;
+
+  &-tall {
+    grid-row: span 2;
+  }
+  &-wide {
+    grid-column: span 2;
+  }
+}
+
+.gallery-img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  transition: transform 0.7s;
+  will-change: transform;
+}
+
+@include fine-pointer {
+  .gallery-item:hover .gallery-img {
+    transform: scale(1.1);
+  }
+}
+
+.gallery-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 12, 16, 0.6), transparent);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+@include fine-pointer {
+  .gallery-item:hover .gallery-scrim {
+    opacity: 1;
+  }
+}
+
+.gallery-caption {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 1rem;
+  font-family: $font-mono;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $sand;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+@include fine-pointer {
+  .gallery-item:hover .gallery-caption {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,47 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.btn {
+  @include btn-reset;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 1rem 2rem;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  will-change: transform;
+
+  &-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  &-solid {
+    background: $bronze;
+    color: $ink;
+    box-shadow: $shadow-glow-bronze;
+
+    @include fine-pointer {
+      &:hover {
+        background: $sand;
+      }
+    }
+  }
+
+  &-ghost {
+    border: 1px solid rgba(237, 239, 243, 0.25);
+    color: $sand;
+
+    @include fine-pointer {
+      &:hover {
+        border-color: $sand;
+      }
+    }
+  }
+}
