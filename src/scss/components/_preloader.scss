@@ -20,10 +20,14 @@
   }
 
   &-word {
-    font-family: $font-display;
-    font-size: $fs-fluid-md;
-    color: $sand;
+    display: block;
     will-change: transform;
+
+    img {
+      display: block;
+      height: $fs-fluid-md;
+      width: auto;
+    }
   }
 
   &-count {
